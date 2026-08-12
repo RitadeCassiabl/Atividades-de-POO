@@ -1,3 +1,5 @@
+package Lista1;
+
 public class Aluno {
 
     private String nome;
