@@ -22,7 +22,7 @@ void main() {
 
         switch (op) {
             case 1 -> {
-                IO.print("\n====== Cadastro de Lista1.Aluno ======");
+                IO.print("\n====== Cadastro de Aluno ======");
                 IO.print("\nDigite o nome do aluno: ");
                 nome = sc.next();
                 IO.print("Digite o número de matrícula do aluno: ");
@@ -35,7 +35,7 @@ void main() {
                 Aluno aluno = new Aluno(nome, matricula, nota1, nota2, media);
                 alunos.add(aluno);
 
-                IO.print("\nLista1.Aluno cadastrado com sucesso!\n");
+                IO.print("\nAluno cadastrado com sucesso!\n");
             }
             case 2 -> {
                 IO.print("\n====== Calcular média de um aluno ======");
@@ -57,9 +57,9 @@ void main() {
                 for (Aluno aluno : alunos) {
                     if (aluno.getNome().equals(nome)) {
                         if(aluno.getMedia() >= 7 ){
-                            IO.print("\nLista1.Aluno aprovado com média: "+aluno.getMedia()+"\n");
+                            IO.print("\nAluno aprovado com média: "+aluno.getMedia()+"\n");
                         } else {
-                            IO.print("\nLista1.Aluno reprovado com média: "+aluno.getMedia()+"\n");
+                            IO.print("\nAluno reprovado com média: "+aluno.getMedia()+"\n");
                         }
                     }
                     break;
