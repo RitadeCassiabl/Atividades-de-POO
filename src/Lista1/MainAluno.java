@@ -39,10 +39,12 @@ void main() {
             }
             case 2 -> {
                 IO.print("\n====== Calcular média de um aluno ======");
-                IO.print("\nDigite o nome do aluno que voçê deseja calcular a média: ");
+                IO.print("\nDigite o nome do aluno que você deseja calcular a média: ");
                 nome = sc.next();
+                IO.print("Digite a matrícula do aluno que você deseja calcular a média: ");
+                matricula = sc.nextFloat();
                 for (Aluno aluno : alunos) {
-                    if (aluno.getNome().equals(nome)) {
+                    if (aluno.getNome().equals(nome) && aluno.getMatricula() == matricula) {
                         media = (aluno.getNota1() + aluno.getNota2()) / 2;
                         aluno.setMedia(media);
                     }
@@ -54,8 +56,10 @@ void main() {
                 IO.print("\n====== Calcular status de aprovação de um aluno ======");
                 IO.print("\nDigite o nome do aluno que voçê deseja consultar o status de aprovação: ");
                 nome = sc.next();
+                IO.print("Digite a matrícula do aluno que você deseja calcular a média: ");
+                matricula = sc.nextFloat();
                 for (Aluno aluno : alunos) {
-                    if (aluno.getNome().equals(nome)) {
+                    if (aluno.getNome().equals(nome) && aluno.getMatricula() == matricula) {
                         if(aluno.getMedia() >= 7 ){
                             IO.print("\nAluno aprovado com média: "+aluno.getMedia()+"\n");
                         } else {
