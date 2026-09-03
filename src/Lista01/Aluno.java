@@ -1,4 +1,4 @@
-package Lista1;
+package Lista01;
 
 public class Aluno {
 

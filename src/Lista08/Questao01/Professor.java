@@ -1,4 +1,4 @@
-package Lista08.Questao1;
+package Lista08.Questao01;
 
 public class Professor extends Pessoa{
 

@@ -1,6 +1,6 @@
-package Lista08.Questao1;
+package Lista08.Questao01;
 
-public class Aluno extends Pessoa{
+public class Aluno extends Pessoa {
 
     private float[] notas;
 
@@ -9,22 +9,22 @@ public class Aluno extends Pessoa{
         this.notas = notas;
     }
 
-    public float calcularMedia() {
+    public void calcularMedia() {
         float soma = 0, media = 0;
-        for(int i = 0; i < this.notas.length; i++){
+        for (int i = 0; i < this.notas.length; i++) {
             soma += this.notas[i];
         }
         media = soma / notas.length;
-        return media;
+        IO.print("Média do aluno " + super.getNome() + ": " + media + "\n");
     }
 
-    public void mostrarDadosAluno(){
-        IO.print("\nInformações do aluno: "+super.getNome());
-        IO.print("\nCPF: "+super.getCpf()+"\n");
-        IO.print("Data de Nascimento: "+super.getDataNascimento()+"\n");
-        for(int i = 0; i < this.notas.length; i++){
-            System.out.printf("Nota %d: %.2f\n", i+1,this.notas[i]);
+    public void mostrarDadosAluno() {
+        IO.print("\nInformações do aluno: " + super.getNome());
+        IO.print("\nCPF: " + super.getCpf() + "\n");
+        IO.print("Data de Nascimento: " + super.getDataNascimento() + "\n");
+        for (int i = 0; i < this.notas.length; i++) {
+            System.out.printf("Nota %d: %.2f\n", i + 1, this.notas[i]);
         }
-        System.out.printf("Média: %.2f\n\n",this.calcularMedia());
+        this.calcularMedia();
     }
 }
