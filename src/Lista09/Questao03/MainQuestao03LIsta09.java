@@ -135,10 +135,10 @@ void main() {
                 Endereco endereco = new Endereco("numero", "rua", "cidade", "estado", "cep", "complemento", "bairro");
                 Trabalhador aux = new Trabalhador("aux", "1", 1, endereco);
                 float maiorSalario = trabalhadores.getFirst().getSalario();
-                for (Trabalhador trabalhadore : trabalhadores) {
-                    if (trabalhadore instanceof TrabalhadorIntegral) {
-                        if (trabalhadore.getSalario() > maiorSalario) {
-                            maiorSalario = trabalhadore.getSalario();
+                for (Trabalhador trabalhador : trabalhadores) {
+                    if (trabalhador instanceof TrabalhadorIntegral) {
+                        if (trabalhador.getSalario() > maiorSalario) {
+                            maiorSalario = trabalhador.getSalario();
                             IO.print("Maior salário: R$" + maiorSalario + "\n\n");
                             break;
                         }
@@ -152,10 +152,10 @@ void main() {
                 Endereco endereco = new Endereco("numero", "rua", "cidade", "estado", "cep", "complemento", "bairro");
                 Trabalhador aux = new Trabalhador("aux", "1", 1, endereco);
                 float maiorIdade = trabalhadores.getFirst().getIdade();
-                for (Trabalhador trabalhadore : trabalhadores) {
-                    if (trabalhadore instanceof TrabalhadorIntegral) {
-                        if (trabalhadore.getIdade() > maiorIdade) {
-                            maiorIdade = trabalhadore.getIdade();
+                for (Trabalhador trabalhador : trabalhadores) {
+                    if (trabalhador instanceof TrabalhadorIntegral) {
+                        if (trabalhador.getIdade() > maiorIdade) {
+                            maiorIdade = trabalhador.getIdade();
                             IO.print("Maior idade: " + maiorIdade + "\n\n");
                             break;
                         }
