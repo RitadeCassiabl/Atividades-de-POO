@@ -145,7 +145,7 @@ void main() {
                     for (int i = 0; i < contas.size(); i++) {
                         System.out.printf("Conta %s saldo atualizado: R$ %.2f\n", contas.get(i).getNumeroDaConta(), contas.get(i).getSaldo());
                     }
-                    IO.print("\n\n");
+                    IO.print("\n");
                 }
             }
             default -> IO.print("Saindo....");
