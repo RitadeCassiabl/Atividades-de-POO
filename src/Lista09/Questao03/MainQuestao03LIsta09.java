@@ -107,7 +107,6 @@ void main() {
                         IO.print("Trabalhador não encontrado! Tente novamente\n");
                     }
                 } while (!aux.procurarTrabalhador(matricula, trabalhadores));
-                trabalhadores.remove(aux);
             }
             case 4 -> {
                 IO.print("\n========= Obter dados de um trabalhador =========\n");
@@ -128,41 +127,34 @@ void main() {
                         IO.print("Trabalhador não encontrado! Tente novamente\n");
                     }
                 } while (!aux.procurarTrabalhador(matricula, trabalhadores));
-                trabalhadores.remove(aux);
             }
             case 5 -> {
                 IO.print("\n========= Obter maior salário entre os trabalhadores integrais =========\n");
-                Endereco endereco = new Endereco("numero", "rua", "cidade", "estado", "cep", "complemento", "bairro");
-                Trabalhador aux = new Trabalhador("aux", "1", 1, endereco);
                 float maiorSalario = trabalhadores.getFirst().getSalario();
-                for (Trabalhador trabalhador : trabalhadores) {
-                    if (trabalhador instanceof TrabalhadorIntegral) {
-                        if (trabalhador.getSalario() > maiorSalario) {
-                            maiorSalario = trabalhador.getSalario();
+                for (int trabalhador = 0; trabalhador < trabalhadores.size(); trabalhador++ ) {
+                    if (trabalhadores.get(trabalhador) instanceof TrabalhadorIntegral) {
+                        if (trabalhadores.get(trabalhador).getSalario() > maiorSalario) {
+                            maiorSalario = trabalhadores.get(trabalhador).getSalario();
                             IO.print("Maior salário: R$" + maiorSalario + "\n\n");
                             break;
                         }
 
                     }
                 }
-                trabalhadores.remove(aux);
             }
             case 6 -> {
                 IO.print("\n========= Obter maior idade entre os trabalhadores horistas =========\n");
-                Endereco endereco = new Endereco("numero", "rua", "cidade", "estado", "cep", "complemento", "bairro");
-                Trabalhador aux = new Trabalhador("aux", "1", 1, endereco);
-                float maiorIdade = trabalhadores.getFirst().getIdade();
-                for (Trabalhador trabalhador : trabalhadores) {
-                    if (trabalhador instanceof TrabalhadorIntegral) {
-                        if (trabalhador.getIdade() > maiorIdade) {
-                            maiorIdade = trabalhador.getIdade();
+                int maiorIdade = trabalhadores.getFirst().getIdade();
+                for (int trabalhador = 0; trabalhador < trabalhadores.size(); trabalhador++ ) {
+                    if (trabalhadores.get(trabalhador) instanceof TrabalhadorHorista) {
+                        if (trabalhadores.get(trabalhador).getIdade() > maiorIdade) {
+                            maiorIdade = trabalhadores.get(trabalhador).getIdade();
                             IO.print("Maior idade: " + maiorIdade + "\n\n");
                             break;
                         }
 
                     }
                 }
-                trabalhadores.remove(aux);
             }
             default -> IO.print("Saindo....");
         }
