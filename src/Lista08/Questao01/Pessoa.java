@@ -13,36 +13,20 @@ public class Pessoa {
         this.dataNascimento = dataNascimento;
     }
 
-    public boolean procurarPessoa(String nome, ArrayList<Pessoa> lista) {
-        boolean procurado = false;
-        for (int i = 0; i < lista.size(); i++) {
-            if (lista.get(i).getNome().equals(nome)) {
-                procurado = true;
+    public Pessoa procurarPessoa(String cpf, String nome, ArrayList<Pessoa> lista) {
+        Pessoa procurado = null;
+        for (Pessoa aux : lista) {
+            if (aux.getNome().equals(nome) && aux.getCpf().equals(cpf)) {
+                procurado = aux;
             }
         }
         return procurado;
     }
 
-    public void ProfessorOUAluno(Pessoa pessoa, int input) {
-        switch (pessoa){
-            case Professor professor -> professor.mostrarDadosProfessor();
-            case Aluno aluno -> {
-                if(input==3){
-                    aluno.calcularMedia();
-                } else if (input == 4) {
-                    aluno.mostrarDadosAluno();
-                }
-            }
-            default -> IO.print("Tipo de pessoa incorreto ou desconhecido.\n");
-        }
-    }
+    public void mostrarDados(){}
 
     public String getDataNascimento() {
         return dataNascimento;
-    }
-
-    public void setDataNascimento(String dataNascimento) {
-        this.dataNascimento = dataNascimento;
     }
 
     public String getNome() {

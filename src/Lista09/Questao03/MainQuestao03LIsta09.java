@@ -130,9 +130,9 @@ void main() {
             }
             case 5 -> {
                 IO.print("\n========= Obter maior salário entre os trabalhadores integrais =========\n");
-                float maiorSalario = trabalhadores.getFirst().getSalario();
                 for (int trabalhador = 0; trabalhador < trabalhadores.size(); trabalhador++ ) {
                     if (trabalhadores.get(trabalhador) instanceof TrabalhadorIntegral) {
+                        float maiorSalario = trabalhadores.getFirst().getSalario();
                         if (trabalhadores.get(trabalhador).getSalario() > maiorSalario) {
                             maiorSalario = trabalhadores.get(trabalhador).getSalario();
                             IO.print("Maior salário: R$" + maiorSalario + "\n\n");
@@ -144,9 +144,9 @@ void main() {
             }
             case 6 -> {
                 IO.print("\n========= Obter maior idade entre os trabalhadores horistas =========\n");
-                int maiorIdade = trabalhadores.getFirst().getIdade();
                 for (int trabalhador = 0; trabalhador < trabalhadores.size(); trabalhador++ ) {
                     if (trabalhadores.get(trabalhador) instanceof TrabalhadorHorista) {
+                        int maiorIdade = trabalhadores.getFirst().getIdade();
                         if (trabalhadores.get(trabalhador).getIdade() > maiorIdade) {
                             maiorIdade = trabalhadores.get(trabalhador).getIdade();
                             IO.print("Maior idade: " + maiorIdade + "\n\n");

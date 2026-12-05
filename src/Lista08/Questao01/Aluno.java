@@ -18,7 +18,7 @@ public class Aluno extends Pessoa {
         IO.print("Média do aluno " + super.getNome() + ": " + media + "\n");
     }
 
-    public void mostrarDadosAluno() {
+    public void mostrarDados() {
         IO.print("\nInformações do aluno: " + super.getNome());
         IO.print("\nCPF: " + super.getCpf() + "\n");
         IO.print("Data de Nascimento: " + super.getDataNascimento() + "\n");

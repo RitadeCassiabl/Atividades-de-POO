@@ -7,9 +7,10 @@ final int VETOR_NOTAS_TAMANHO = 4;
 void main() {
 
     Scanner scanner = new Scanner(System.in);
+    Scanner scanner2 = new Scanner(System.in);
+    Scanner scanner3 = new Scanner(System.in);
     ArrayList<Pessoa> pessoas = new ArrayList<>();
     int input = 0;
-    float[] notas = new float[VETOR_NOTAS_TAMANHO];
 
     do {
         IO.print("======== Sistema de cadastro de alunos e professores ========\n");
@@ -19,7 +20,7 @@ void main() {
         IO.print("4 - Obter informações de um aluno\n");
         IO.print("5 - Obter informações de um professor\n");
         IO.print("0 - Sair\n");
-        input = scanner.nextInt();
+        input = scanner3.nextInt();
 
         switch (input) {
             case 1 -> {
@@ -27,12 +28,13 @@ void main() {
                 IO.print("Digite o nome do aluno: ");
                 String nome = scanner.next();
                 IO.print("Digite o cpf do aluno: ");
-                String cpf = scanner.next();
+                String cpf = scanner2.next();
                 IO.print("Digite a data de nascimento do aluno: ");
-                String dataNascimento = scanner.next();
+                String dataNascimento = scanner2.next();
+                float[] notas = new float[VETOR_NOTAS_TAMANHO];
                 for (int i = 0; i < notas.length; i++) {
                     System.out.printf("Digite a nota %d  aluno: ", i + 1);
-                    notas[i] = scanner.nextFloat();
+                    notas[i] = scanner2.nextFloat();
                 }
                 Pessoa aluno = new Aluno(nome, cpf, dataNascimento, notas);
                 pessoas.add(aluno);
@@ -43,74 +45,71 @@ void main() {
                 IO.print("Digite o nome do professor: ");
                 String nome = scanner.next();
                 IO.print("Digite o cpf do professor: ");
-                String cpf = scanner.next();
+                String cpf = scanner2.next();
                 IO.print("Digite a data de nascimento do professor: ");
                 String dataNascimento = scanner.next();
                 IO.print("Digite o valor do salário do professor: ");
-                float salario = scanner.nextFloat();
+                float salario = scanner2.nextFloat();
                 Pessoa professor = new Professor(nome, cpf, dataNascimento, salario);
                 pessoas.add(professor);
                 IO.print("\nProfessor cadastrado com sucesso\n\n");
             }
             case 3 -> {
                 IO.print("\n========= Obter média do aluno =========\n");
-                String nome;
                 Pessoa aux = new Pessoa("aux", "1", "1");
+                Pessoa aluno;
+                boolean encontrado = false;
                 do {
                     IO.print("Digite o nome do aluno que deseja obter a média: ");
-                    nome = scanner.next();
-                    if (aux.procurarPessoa(nome, pessoas)) {
-                        for (Pessoa aluno : pessoas) {
-                            if (aluno.getNome().equals(nome)) {
-                                aux.ProfessorOUAluno(aluno, input);
-                                break;
-                            }
-                        }
+                    String nome = scanner.next();
+                    IO.print("Digite o cpf do aluno que deseja obter a média: ");
+                    String cpf = scanner.next();
+                    aluno = aux.procurarPessoa(cpf, nome, pessoas);
+                    if (aluno instanceof Aluno alunoaux) {
+                        alunoaux.calcularMedia();
+                        encontrado = true;
                     } else {
                         IO.print("Aluno não encontrado! Tente novamente\n");
                     }
-                } while (!aux.procurarPessoa(nome, pessoas));
-                pessoas.remove(aux);
+                } while (!encontrado);
             }
             case 4 -> {
                 IO.print("\n========= Obter informações do aluno =========\n");
-                String nome;
                 Pessoa aux = new Pessoa("aux", "1", "1");
+                Pessoa aluno;
+                boolean encontrado = false;
                 do {
                     IO.print("Digite o nome do aluno que deseja obter as informações: ");
-                    nome = scanner.next();
-                    if (aux.procurarPessoa(nome, pessoas)) {
-                        for (Pessoa aluno : pessoas) {
-                            if (aluno.getNome().equals(nome)) {
-                                aux.ProfessorOUAluno(aluno, input);
-                                break;
-                            }
-                        }
+                    String nome = scanner.next();
+                    IO.print("Digite o cpf do aluno que deseja obter a média: ");
+                    String cpf = scanner.next();
+                    aluno = aux.procurarPessoa(cpf, nome, pessoas);
+                    if (aluno != null) {
+                        aluno.mostrarDados();
+                        encontrado = true;
                     } else {
                         IO.print("Aluno não encontrado! Tente novamente\n");
                     }
-                } while (!aux.procurarPessoa(nome, pessoas));
-                pessoas.remove(aux);
+                } while (!encontrado);
             }
             case 5 -> {
                 IO.print("\n========= Obter informações do professor =========\n");
-                String nome;
                 Pessoa aux = new Pessoa("aux", "1", "1");
+                Pessoa professor;
+                boolean encontrado = false;
                 do {
                     IO.print("Digite o nome do professor que deseja obter as informações: ");
-                    nome = scanner.next();
-                    if (aux.procurarPessoa(nome, pessoas)) {
-                        for (Pessoa professor : pessoas) {
-                            if (professor.getNome().equals(nome)) {
-                                aux.ProfessorOUAluno(professor, input);
-                                break;
-                            }
-                        }
+                    String nome = scanner.next();
+                    IO.print("Digite o cpf do professor que deseja obter as informações: ");
+                    String cpf = scanner.next();
+                    professor = aux.procurarPessoa(cpf, nome, pessoas);
+                    if (professor != null) {
+                        professor.mostrarDados();
+                        encontrado = true;
                     } else {
                         IO.print("Professor não encontrado! Tente novamente\n");
                     }
-                } while (!aux.procurarPessoa(nome, pessoas));
-                pessoas.remove(aux);
+                } while (!encontrado);
             }
             default -> IO.print("Saindo....");
         }

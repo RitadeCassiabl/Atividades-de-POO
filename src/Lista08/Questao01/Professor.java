@@ -13,7 +13,7 @@ public class Professor extends Pessoa{
         return salario;
     }
 
-    public void mostrarDadosProfessor(){
+    public void mostrarDados(){
         IO.print("\nInformações do professor: "+super.getNome());
         IO.print("\nCPF: "+super.getCpf()+"\n");
         IO.print("Data de Nascimento: "+super.getDataNascimento()+"\n");
