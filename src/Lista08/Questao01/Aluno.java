@@ -2,7 +2,7 @@ package Lista08.Questao01;
 
 public class Aluno extends Pessoa {
 
-    private float[] notas;
+    private final float[] notas;
 
     public Aluno(String nome, String cpf, String dataNascimento, float[] notas) {
         super(nome, cpf, dataNascimento);

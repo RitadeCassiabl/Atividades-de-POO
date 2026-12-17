@@ -15,9 +15,6 @@ public class Departamento {
         this.funcionarios = funcionarios;
     }
 
-    public Departamento() {
-    }
-
     public String getCodigo() {
         return codigo;
     }
@@ -29,7 +26,7 @@ public class Departamento {
     public void addFuncionario(Funcionario funcionario) {
         for (Funcionario f : funcionarios) {
             if (funcionario.getMatricula().equals(f.getMatricula())) {
-                throw new FuncionarioJaExisteException("O funcionario já foi cadastrado!");
+                throw new FuncionarioJaExisteException("\nO funcionario já foi cadastrado!");
             }
         }
 

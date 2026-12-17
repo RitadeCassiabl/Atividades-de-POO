@@ -5,7 +5,7 @@ import java.util.ArrayList;
 public class Pessoa {
     private String nome;
     private String cpf;
-    private String dataNascimento;
+    private final String dataNascimento;
 
     public Pessoa(String nome, String cpf, String dataNascimento) {
         this.nome = nome;

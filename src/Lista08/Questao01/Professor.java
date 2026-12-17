@@ -2,7 +2,7 @@ package Lista08.Questao01;
 
 public class Professor extends Pessoa{
 
-    private float salario;
+    private final float salario;
 
     public Professor(String nome, String cpf, String dataNascimento, float salario) {
         super(nome, cpf, dataNascimento);

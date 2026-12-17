@@ -3,11 +3,11 @@ package Lista09.Questao03;
 import java.util.ArrayList;
 
 public class Trabalhador {
-    private String matricula;
-    private String nome;
-    private float salario;
-    private int idade;
-    private Endereco endereco;
+    private final String matricula;
+    private final String nome;
+    private final float salario;
+    private final int idade;
+    private final Endereco endereco;
 
     public Trabalhador(String matricula, String nome, float salario, int idade, Endereco endereco) {
         this.endereco = endereco;

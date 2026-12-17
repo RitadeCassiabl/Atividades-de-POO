@@ -3,11 +3,11 @@ package Lista09.Questao02;
 import java.util.ArrayList;
 
 public class Conta {
-    private String cpf;
-    private String numeroDaConta;
-    private float taxa;
+    private final String cpf;
+    private final String numeroDaConta;
+    private final float taxa;
     private float saldo;
-    private String banco;
+    private final String banco;
 
     public Conta(String cpf, String numeroDaConta, float taxa, String banco) {
         this.numeroDaConta = numeroDaConta;
@@ -58,6 +58,7 @@ public class Conta {
         for (int i = 0; i < lista.size(); i++) {
             if (lista.get(i).getNumeroDaConta().equals(numeroDaConta)) {
                 encontrado = true;
+                break;
             }
         }
         return encontrado;

@@ -2,9 +2,9 @@ package Lista14.Questao01.Classes;
 
 public class Autor {
 
-    private String nome;
-    private String nacionalidade;
-    private String dataNascimento;
+    private final String nome;
+    private final String nacionalidade;
+    private final String dataNascimento;
 
     public Autor(String nome, String nacionalidade, String dataNascimento) {
         this.nome = nome;

@@ -1,5 +1,7 @@
 import Lista15.Questao01.*;
 import Lista15.Questao01.Exceptions.DepartamentoNaoEncontradoException;
+import Lista15.Questao01.Exceptions.FuncionarioJaExisteException;
+import Lista15.Questao01.Exceptions.ValorInvalidoException;
 
 import java.util.*;
 
@@ -9,6 +11,7 @@ void main() {
     Scanner scan3 = new Scanner(System.in);
     ArrayList<Departamento> departamentos = new ArrayList<>();
     int op;
+
     do {
         IO.print("\n===== Menu =====\n");
         IO.print("1 - Cadastrar novo Departamento\n");
@@ -33,15 +36,18 @@ void main() {
                 ArrayList<Funcionario> funcionarios = new ArrayList<>();
                 Departamento departamento = new Departamento(codDepartamento, nomeDepartamento, siglaDepartamento, funcionarios);
                 departamentos.add(departamento);
+                IO.print("\nDepartamento cadastrado com sucesso!\n");
             }
             case 2 -> {
                 IO.print("\n===== Cadastrar novo Funcionario =====\n");
-                IO.print("Digite a sigla do departamento para cadastrar o funcionário: \n");
-                String siglaDepartamento = scan3.nextLine();
 
                 boolean depEncontrado = false;
+
                 do {
                     try {
+                        IO.print("Digite a sigla do departamento para cadastrar o funcionário: \n");
+                        String siglaDepartamento = scan3.nextLine();
+
                         for (Departamento departamento : departamentos) {
                             if (departamento.getSigla().equals(siglaDepartamento)) {
                                 depEncontrado = true;
@@ -50,7 +56,7 @@ void main() {
                                 IO.print("Digite a matrícula do funcionário: \n");
                                 String matriculaFuncionario = scan3.nextLine();
                                 IO.print("Digite o salário base\n");
-                                double salarioBase = scan2.nextFloat();
+                                double salarioBase = scan2.nextDouble();
                                 IO.print("\nQual é o cargo do funcionário:\n1 - Gerente\n2 - Assistente Administrativo\n3 - Estagiário\n");
                                 int cargoFuncionario = scan2.nextInt();
 
@@ -78,42 +84,47 @@ void main() {
 
                     } catch (DepartamentoNaoEncontradoException e) {
                         IO.print(e.getMessage() + "\n");
-                        IO.print("Deseja tentar novamente? (S/N)\n");
+                        IO.print("\nDeseja tentar novamente? (S/N)\n");
                         String resposta = scan3.nextLine();
                         if (!resposta.equalsIgnoreCase("S")) {
-                            IO.print("Ação cancelada.\n");
+                            IO.print("\nAção cancelada.\n");
                             break;
                         }
-                    } catch (Exception e) {
+                    } catch (FuncionarioJaExisteException e) {
+                        IO.print(e.getMessage() + "\n");
+                    }
+                    catch (Exception e) {
                         IO.print("\nOcorreu um erro inesperado!\n");
                     }
                 } while (!depEncontrado);
             }
             case 3 -> {
                 IO.print("\n===== Aplicar Aumentos =====\n");
-                IO.print("Digite a sigla do departamento para aplicar os aumentos: \n");
-                String siglaDepartamento = scan3.nextLine();
 
                 boolean depEncontrado = false;
+
                 do {
                     try {
+                        IO.print("Digite a sigla do departamento para aplicar os aumentos: \n");
+                        String siglaDepartamento = scan3.nextLine();
+
                         for (Departamento departamento : departamentos) {
                             if (departamento.getSigla().equals(siglaDepartamento)) {
                                 depEncontrado = true;
                                 departamento.aplicarAumento();
-                                IO.print("Aumentos aplicados!");
+                                IO.print("\nAumentos aplicados!\n");
                                 break;
                             }
                         }
                         if (!depEncontrado) {
                             throw new DepartamentoNaoEncontradoException("\nO departamento solicitado não foi encontrado!");
                         }
-                    } catch (DepartamentoNaoEncontradoException e) {
+                    } catch (ValorInvalidoException | DepartamentoNaoEncontradoException e) {
                         IO.print(e.getMessage() + "\n");
-                        IO.print("Deseja tentar novamente? (S/N)\n");
+                        IO.print("\nDeseja tentar novamente? (S/N)\n");
                         String resposta = scan3.nextLine();
                         if (!resposta.equalsIgnoreCase("S")) {
-                            IO.print("Ação cancelada.\n");
+                            IO.print("\nAção cancelada.\n");
                             break;
                         }
                     } catch (Exception e) {
@@ -123,15 +134,18 @@ void main() {
             }
             case 4 -> {
                 IO.print("\n===== Listar Funcionários =====\n");
-                IO.print("Digite a sigla do departamento para listar os funcionários: \n");
-                String siglaDepartamento = scan3.nextLine();
 
                 boolean depEncontrado = false;
+
                 do {
                     try {
+                        IO.print("Digite a sigla do departamento para listar os funcionários: \n");
+                        String siglaDepartamento = scan3.nextLine();
+
                         for (Departamento departamento : departamentos) {
                             if (departamento.getSigla().equals(siglaDepartamento)) {
                                 depEncontrado = true;
+                                IO.print("\nFuncionários do departamento: " + siglaDepartamento + "\n");
                                 for (int i = 0; i < departamento.getFuncionarios().size(); i++) {
                                     departamento.getFuncionarios().get(i).listarDados();
                                 }
@@ -143,10 +157,10 @@ void main() {
                         }
                     } catch (DepartamentoNaoEncontradoException e) {
                         IO.print(e.getMessage() + "\n");
-                        IO.print("Deseja tentar novamente? (S/N)\n");
+                        IO.print("\nDeseja tentar novamente? (S/N)\n");
                         String resposta = scan3.nextLine();
                         if (!resposta.equalsIgnoreCase("S")) {
-                            IO.print("Ação cancelada.\n");
+                            IO.print("\nAção cancelada.\n");
                             break;
                         }
                     } catch (Exception e) {
@@ -165,19 +179,23 @@ void main() {
             }
             case 6 -> {
                 IO.print("\n===== Folha de pagamento =====\n");
-                IO.print("Digite a sigla do departamento para exibir a folha de pagamento: \n");
-                String siglaDepartamento = scan3.nextLine();
 
                 boolean depEncontrado = false;
+
                 do {
                     try {
+                        IO.print("Digite a sigla do departamento para exibir a folha de pagamento: \n");
+                        String siglaDepartamento = scan3.nextLine();
+
                         for (Departamento departamento : departamentos) {
                             if (departamento.getSigla().equals(siglaDepartamento)) {
                                 depEncontrado = true;
                                 for (int i = 0; i < departamento.getFuncionarios().size(); i++) {
                                     departamento.getFuncionarios().get(i).listarDados();
                                 }
-                                IO.print("\nTotal da folha de pagamento: " + departamento.folhaPagamento());
+                                IO.print("===================================");
+                                IO.print("\nTotal da folha de pagamento: " + departamento.folhaPagamento() + "\n");
+                                IO.print("===================================\n");
                             }
                         }
                         if (!depEncontrado) {
@@ -185,10 +203,10 @@ void main() {
                         }
                     } catch (DepartamentoNaoEncontradoException e) {
                         IO.print(e.getMessage() + "\n");
-                        IO.print("Deseja tentar novamente? (S/N)\n");
+                        IO.print("\nDeseja tentar novamente? (S/N)\n");
                         String resposta = scan3.nextLine();
                         if (!resposta.equalsIgnoreCase("S")) {
-                            IO.print("Ação cancelada.\n");
+                            IO.print("\nAção cancelada.\n");
                             break;
                         }
                     } catch (Exception e) {

@@ -15,15 +15,11 @@ abstract public class Funcionario {
         IO.print("===================================\n");
         IO.print("Nome: " + getNome() + "\n");
         IO.print("Matrícula: " + getMatricula() + "\n");
-        IO.print("Salário: " + getSalarioBase() + "\n");
+        System.out.printf("Salário: R$%.2f \n", getSalarioBase());
     }
 
     public String getMatricula() {
         return matricula;
-    }
-
-    public void setMatricula(String matricula) {
-        this.matricula = matricula;
     }
 
     public String getNome() {

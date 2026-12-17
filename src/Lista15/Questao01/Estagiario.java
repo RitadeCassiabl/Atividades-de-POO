@@ -9,8 +9,8 @@ public class Estagiario extends Funcionario {
 
     @Override
     public void aplicarAumento() {
-        if (getSalarioBase() < 0) {
-            throw new ValorInvalidoException("Valor inválido!");
+        if (getSalarioBase() <= 0) {
+            throw new ValorInvalidoException("Os valores dos salários dos funcionários do departamento devem ser maiores que 0!");
         } else {
             double result = getSalarioBase() * 1.05;
             super.setSalarioBase(result);

@@ -1,9 +1,9 @@
 package Lista12.Questao04.Classes;
 
 public abstract class Conta {
-    private String numero;
-    private String agencia;
-    private String nomeCliente;
+    private final String numero;
+    private final String agencia;
+    private final String nomeCliente;
     private double saldo;
 
     public Conta(String numero, String agencia, String nomeCliente, double saldo) {

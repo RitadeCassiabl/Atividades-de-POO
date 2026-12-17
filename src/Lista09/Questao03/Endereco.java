@@ -1,13 +1,13 @@
 package Lista09.Questao03;
 
 public class Endereco {
-    private String rua;
-    private String numero;
-    private String cidade;
-    private String estado;
-    private String cep;
-    private String complemento;
-    private String bairro;
+    private final String rua;
+    private final String numero;
+    private final String cidade;
+    private final String estado;
+    private final String cep;
+    private final String complemento;
+    private final String bairro;
 
     public Endereco(String numero, String rua, String cidade, String estado, String cep, String complemento, String bairro) {
         this.numero = numero;

@@ -4,8 +4,8 @@ import Lista11.Questao01.ObjetoGeometrico;
 
 public class Retangulo implements ObjetoGeometrico {
 
-    private float base;
-    private float altura;
+    private final float base;
+    private final float altura;
 
     public Retangulo(float base, float altura) {
         this.base = base;

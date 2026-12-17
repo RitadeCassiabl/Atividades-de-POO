@@ -2,11 +2,11 @@ package Lista14.Questao01.Classes;
 import Lista14.Questao01.Classes.*;
 public class Livro {
 
-    private Autor autor;
-    private Editora editora;
-    private String ISBN;
-    private String titulo;
-    private String anoEdicao;
+    private final Autor autor;
+    private final Editora editora;
+    private final String ISBN;
+    private final String titulo;
+    private final String anoEdicao;
 
     public Livro(Autor autor, Editora editora, String ISBN, String titulo, String anoEdicao) {
         this.autor = autor;

@@ -16,8 +16,9 @@ public class Pessoa {
     public boolean procurarPessoa(String nome, ArrayList<Pessoa> lista){
         boolean procurado = false;
         for (int i = 0; i < lista.size(); i++) {
-            if(lista.get(i).getNome().equals(nome)){
+            if (lista.get(i).getNome().equals(nome)) {
                 procurado = true;
+                break;
             }
         }
         return procurado;

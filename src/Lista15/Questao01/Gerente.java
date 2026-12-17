@@ -10,8 +10,8 @@ public class Gerente extends Funcionario {
 
     @Override
     public void aplicarAumento() {
-        if (super.getSalarioBase() < 0) {
-            throw new ValorInvalidoException("Valor inválido!");
+        if (super.getSalarioBase() <= 0) {
+            throw new ValorInvalidoException("Os valores dos salários dos funcionários do departamento devem ser maiores que 0!");
         } else {
             double result = super.getSalarioBase() * 1.20;
             super.setSalarioBase(result);

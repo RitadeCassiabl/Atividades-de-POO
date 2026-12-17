@@ -1,10 +1,10 @@
 package Lista14.Questao01.Classes;
 
 public class Editora {
-    private String codigo;
-    private String nome;
-    private String paisOrigem;
-    private String anoFundacao;
+    private final String codigo;
+    private final String nome;
+    private final String paisOrigem;
+    private final String anoFundacao;
 
     public Editora(String codigo, String nome, String paisOrigem, String anoFundacao) {
         this.codigo = codigo;
